@@ -1,0 +1,72 @@
+﻿@model List<CMCS_MVC_Prototype.Models.Claim>
+
+@{
+    ViewData["Title"] = "Manager Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Manager Dashboard</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Lecturer</th>
+                        <th>Hours</th>
+                        <th>Rate</th>
+                        <th>Total</th>
+                        <th>Document</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in Model)
+                    {
+                        <tr>
+                            <td><strong>@claim.Id</strong></td>
+                            <td>@claim.LecturerId</td>
+                            <td>@claim.HoursWorked</td>
+                            <td>R@claim.HourlyRate</td>
+                            <td>R@(claim.HoursWorked* claim.HourlyRate)</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(claim.DocumentPath))
+                                {
+                                    <a href="@claim.DocumentPath" target="_blank" class="btn btn-sm btn-outline-info">📄 View</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">None</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="Approve" asp-route-id="@claim.Id" class="btn btn-success btn-sm">✅ Approve</a>
+                                    <a asp-action="Reject" asp-route-id="@claim.Id" class="btn btn-danger btn-sm">❌ Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h4>No pending claims</h4>
+            <p>Check back later or submit a new claim!</p>
+        </div>
+    }
+</div>
